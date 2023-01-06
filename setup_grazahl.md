@@ -1,0 +1,39 @@
+For any reason the provided `setup_grafzahl` won't work, you can always setup the miniconda environment manually. It is particular useful for the case when you want to have CUDA support but `detect_cuda()` returns `FALSE`.
+
+Remove existing `grafzahl_condaenv_cuda` environment (if exists)
+
+```bash
+conda env remove -n grafzahl_condaenv_cuda
+```
+
+Download the yaml file from us
+
+```bash
+wget https://raw.githubusercontent.com/chainsawriot/grafzahl/v0.0/inst/grafzahl_gpu.yml
+```
+
+Setup the barebone environment and activate it
+
+```bash
+conda env create -f grafzahl_gpu.yml -n grafzahl_condaenv_cuda python=3.10
+conda activate grafzahl_condaenv_cuda
+```
+
+Install cuda and cuda-enabled pytorch
+
+```bash
+conda install -n grafzahl_condaenv_cuda pytorch pytorch-cuda cudatoolkit=11.4 -c pytorch -c nvidia -y
+```
+
+At this point, you can check whether the cuda support is available or not (If it returns True you are good to go further; If it returns False, I don't know what to do).
+
+```bash
+python -c "import torch; print(torch.cuda.is_available())"
+```
+
+Further step and deactivate the conda environment
+
+```
+python -m pip install simpletransformers
+conda deactivate
+```
