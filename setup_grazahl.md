@@ -1,5 +1,21 @@
 For any reason the provided `setup_grafzahl` won't work, you can always setup the miniconda environment manually. It is particular useful for the cases when you want to have CUDA support but `detect_cuda()` returns `FALSE`.
 
+# Checking
+
+If you want to have cuda support, you must have CUDA-capable GPU(s). Make sure the proprietary Nvidia driver is functioning (if not, [see here](https://help.ubuntu.com/community/NvidiaDriversInstallation); or basically: `‪sudo ubuntu-drivers install --gpgpu` on a Ubuntu machine). 
+
+```bash
+nvidia-smi
+```
+
+Make sure that you have miniconda installed (if not, [see here](https://docs.conda.io/projects/conda/en/latest/user-guide/install/linux.html)).
+
+```bash
+conda --version
+```
+
+# Installation
+
 Remove existing `grafzahl_condaenv_cuda` environment (if exists)
 
 ```bash
