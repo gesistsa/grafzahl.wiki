@@ -33,7 +33,13 @@ python -c "import torch; print(torch.cuda.is_available())"
 
 Further step and deactivate the conda environment
 
-```
+```bash
 python -m pip install simpletransformers
 conda deactivate
+```
+
+At this point, you can also check whether grafzahl is working
+
+```bash
+Rscript -e "grafzahl::detect_cuda()"
 ```
