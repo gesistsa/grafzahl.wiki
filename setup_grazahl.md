@@ -38,7 +38,7 @@ python -m pip install simpletransformers
 conda deactivate
 ```
 
-At this point, you can also check whether grafzahl is working
+At this point, you can also check whether grafzahl's cuda support is working
 
 ```bash
 Rscript -e "grafzahl::detect_cuda()"
