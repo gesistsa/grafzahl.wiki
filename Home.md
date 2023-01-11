@@ -1,3 +1,3 @@
 Welcome to the grafzahl wiki!
 
-* [[setup_grazahl]] - manual setup
+* [[setup_grafzahl]] - manual setup
