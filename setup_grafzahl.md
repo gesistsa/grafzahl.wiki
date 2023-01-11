@@ -1,4 +1,4 @@
-For any reason the provided `setup_grafzahl` won't work, you can always setup the miniconda environment manually. It is particular useful for the cases when you want to have CUDA support but `detect_cuda()` returns `FALSE`.
+For any reason the provided `setup_grafzahl` did't work, you can always setup the miniconda environment manually. It is particular useful for the cases when you want to have CUDA support but `detect_cuda()` returns `FALSE`.
 
 # Checking
 
