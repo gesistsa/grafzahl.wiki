@@ -1,6 +1,6 @@
-For any reason the provided `setup_grafzahl` did't work, you can always setup the miniconda environment manually. It is particular useful for the cases when you want to have CUDA support but `detect_cuda()` returns `FALSE`.
+For any reason the provided `setup_grafzahl` did't work, you can always setup the miniconda environment manually. It is particular useful for the cases when you want to have CUDA support but `detect_cuda()` returns `FALSE`. If you don't need cuda but want to diagnose what went wrong, jump to [here](#Noncuda).
 
-# Checking
+# Checking for CUDA
 
 If you want to have cuda support, you must have CUDA-capable GPU(s). Make sure the proprietary Nvidia driver is functioning (if not, [see here](https://help.ubuntu.com/community/NvidiaDriversInstallation); or basically: `‪sudo ubuntu-drivers install --gpgpu` on a Ubuntu machine). 
 
@@ -57,5 +57,16 @@ conda deactivate
 At this point, you can also check whether grafzahl's cuda support is working
 
 ```bash
+Rscript -e "grafzahl::detect_cuda()"
+```
+
+# Noncuda
+
+```bash
+conda env remove -n grafzahl_condaenv
+wget https://raw.githubusercontent.com/chainsawriot/grafzahl/v0.0/inst/grafzahl.yml
+conda env create -f grafzahl.yml -n grafzahl_condaenv python=3.10
+conda activate grafzahl_condaenv
+## This should be FALSE; but with no errors
 Rscript -e "grafzahl::detect_cuda()"
 ```
