@@ -67,7 +67,7 @@ Rscript -e "grafzahl::detect_cuda()"
 ```bash
 conda env remove -n grafzahl_condaenv
 wget https://raw.githubusercontent.com/chainsawriot/grafzahl/v0.0/inst/grafzahl.yml
-conda env create -f grafzahl.yml -n grafzahl_condaenv python=3.10
+conda env create -f grafzahl.yml -n grafzahl_condaenv
 conda activate grafzahl_condaenv
 ## This should be FALSE; but with no errors
 Rscript -e "grafzahl::detect_cuda()"
