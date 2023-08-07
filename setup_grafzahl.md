@@ -38,6 +38,7 @@ conda activate grafzahl_condaenv_cuda
 Install cuda and cuda-enabled pytorch
 
 ```bash
+## use the matching cuda version
 conda install -n grafzahl_condaenv_cuda pytorch pytorch-cuda cudatoolkit=11.4 -c pytorch -c nvidia -y
 ```
 
