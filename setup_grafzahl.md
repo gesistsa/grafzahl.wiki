@@ -25,13 +25,13 @@ conda env remove -n grafzahl_condaenv_cuda
 Download the yaml file from us
 
 ```bash
-wget https://raw.githubusercontent.com/chainsawriot/grafzahl/v0.0/inst/grafzahl_gpu.yml
+wget https://github.com/chainsawriot/grafzahl/blob/v0.1/inst/grafzahl_gpu.yml
 ```
 
 Setup the barebone environment and activate it
 
 ```bash
-conda env create -f grafzahl_gpu.yml -n grafzahl_condaenv_cuda python=3.10
+conda env create -f grafzahl_gpu.yml -n grafzahl_condaenv_cuda
 conda activate grafzahl_condaenv_cuda
 ```
 
@@ -51,6 +51,7 @@ Further step and deactivate the conda environment
 
 ```bash
 python -m pip install simpletransformers
+python pip install simpletransformers==0.63.11 "transformers==4.30.2" "scipy==1.10.1"
 conda deactivate
 ```
 
